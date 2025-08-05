@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Submission Form</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;  /* Deep green */
+            --secondary-color: #1b5e20;  /* Darker green */
+            --accent-color: #4caf50;    /* Bright green */
+            --light-gray: #f1f8e9;      /* Light greenish gray */
+            --border-color: #c8e6c9;    /* Light green border */
+            --error-color: #c62828;     /* Dark red for errors */
+            --text-color: #263238;      /* Dark gray for text */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 1.8rem;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8fbf8;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            background-color: white;
+        }
+
+        .errorlist {
+            color: var(--error-color);
+            margin: 0.5rem 0 0 0;
+            padding-left: 0;
+            list-style-type: none;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .phone-hint {
+            font-size: 0.85rem;
+            color: #689f38;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+
+        .field-icon {
+            color: var(--accent-color);
+            margin-right: 8px;
+        }
+
+        @media (max-width: 640px) {
+            .form-container {
+                margin: 1rem auto;
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1><i class="fas fa-user-graduate field-icon"></i> Registration Form</h1>
+        <form method="post">
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {% if field.name == 'name' %}
+                        <i class="fas fa-user field-icon"></i>
+                    {% elif field.name == 'id_number' %}
+                        <i class="fas fa-id-card field-icon"></i>
+                    {% elif field.name == 'email' %}
+                        <i class="fas fa-envelope field-icon"></i>
+                    {% elif field.name == 'phone_number' %}
+                        <i class="fas fa-phone field-icon"></i>
+                    {% elif field.name == 'degree' %}
+                        <i class="fas fa-graduation-cap field-icon"></i>
+                    {% elif field.name == 'age' %}
+                        <i class="fas fa-birthday-cake field-icon"></i>
+                    {% elif field.name == 'gender' %}
+                        <i class="fas fa-venus-mars field-icon"></i>
+                    {% endif %}
+                    {{ field.label }}
+                </label>
+                {{ field }}
+
+                {% if field.name == 'phone_number' %}
+                <p class="phone-hint">Example: +254741504911</p>
+                {% endif %}
+
+                {% if field.errors %}
+                <ul class="errorlist">
+                    {% for error in field.errors %}
+                    <li><i class="fas fa-exclamation-circle"></i> {{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-paper-plane"></i> Submit Application
+            </button>
+        </form>
+    </div>
+</body>
+</html>

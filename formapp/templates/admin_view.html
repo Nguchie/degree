@@ -1,0 +1,28 @@
+<h1>Submissions</h1>
+
+<!-- Filter Form -->
+<form method="get">
+    <select name="gender">
+        <option value="">All Genders</option>
+        {% for value, label in genders.items %}
+        <option value="{{ value }}" {% if request.GET.gender == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <input type="number" name="age_min" placeholder="Min Age" value="{{ request.GET.age_min }}">
+    <input type="number" name="age_max" placeholder="Max Age" value="{{ request.GET.age_max }}">
+    <button type="submit">Filter</button>
+    <a href="?export=1">Export Excel</a>
+</form>
+
+<!-- Data Table -->
+<table>
+    {% for sub in submissions %}
+    <tr>
+        <td>{{ sub.name }}</td>
+        <td>{{ sub.age }}</td>
+        <td>{{ sub.get_gender_display }}</td>
+        <td>{{ sub.degree }}</td>
+        <td>{{ sub.submission_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
